@@ -1,5 +1,6 @@
 import React from 'react';
 import { handleNavClick } from '../utils/scrollUtils';
+import { currentYear } from '../utils/siteInfo';
 
 const Footer = () => {
   const quickLinks = [
@@ -32,12 +33,12 @@ const Footer = () => {
           
           <div className="footer-section">
             <h4 className="text-lg font-bold mb-4 font-primary">Link Cepat</h4>
-            <ul className="space-y-2">
+            <ul>
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <a 
                     href={link.href} 
-                    className="text-gray-300 hover:text-white transition-colors mobile-min"
+                    className="inline-flex items-center min-h-[44px] text-gray-300 hover:text-white transition-colors mobile-min"
                     onClick={(e) => handleNavClick(e, link.href)}
                   >
                     {link.text}
@@ -51,24 +52,24 @@ const Footer = () => {
             <h4 className="text-lg font-bold mb-4 font-primary">Kontak</h4>
             <div className="space-y-3 text-gray-300">
               <div className="flex items-start">
-                <svg className="w-5 h-5 mr-2 mt-1 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 mr-2 mt-1 text-blue-300 flex-shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                 </svg>
                 <span className="mobile-min">Jl. Rawasari Timur Gang MHT No. 28A, Jakarta Pusat 10510</span>
               </div>
-              <div className="flex items-center">
-                <svg className="w-5 h-5 mr-2 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <a href="tel:+628128018272" className="flex items-center min-h-[44px] hover:text-white transition-colors">
+                <svg className="w-5 h-5 mr-2 text-blue-300 flex-shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                 </svg>
                 <span className="mobile-min">+62 812 8018 272 (Rina)</span>
-              </div>
+              </a>
             </div>
           </div>
         </div>
         
         <div className="border-t border-gray-700 pt-8 text-center">
-          <p className="text-gray-400 mobile-min">&copy; 2024 Yayasan Santunan Anak Yatim Piatu dan Dhuafa Melati Rawasari. All rights reserved.</p>
+          <p className="text-gray-400 mobile-min">&copy; {currentYear()} Yayasan Santunan Anak Yatim Piatu dan Dhuafa Melati Rawasari. All rights reserved.</p>
         </div>
       </div>
     </footer>

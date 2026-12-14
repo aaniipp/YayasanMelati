@@ -13,13 +13,15 @@ function App() {
   return (
     <div className="App">
       <Header />
-      <Hero />
-      <About />
-      <Activities />
-      <Gallery />
-      <Donation />
-      <Quote />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Activities />
+        <Gallery />
+        <Donation />
+        <Quote />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

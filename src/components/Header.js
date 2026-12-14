@@ -14,20 +14,20 @@ const Header = () => {
         requestAnimationFrame(() => {
           setIsScrolled(window.scrollY > 10);
           
-          // Update active section based on scroll position
+          // Update active section: the last section whose top has passed
+          // the bottom edge of the fixed header (plus a small margin).
           const sections = ['#beranda', '#tentang', '#kegiatan', '#galeri', '#donasi', '#kontak'];
-          const scrollPosition = window.scrollY + 100;
-          
+          const header = document.querySelector('header');
+          const line = (header ? header.offsetHeight : 80) + 24;
+          const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+          let current = sections[0];
           for (const section of sections) {
             const element = document.querySelector(section);
-            if (element) {
-              const { offsetTop, offsetHeight } = element;
-              if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-                setActiveSection(section);
-                break;
-              }
+            if (element && element.getBoundingClientRect().top <= line) {
+              current = section;
             }
           }
+          setActiveSection(atBottom ? sections[sections.length - 1] : current);
           
           ticking = false;
         });
@@ -61,7 +61,7 @@ const Header = () => {
         onClick={() => setIsMobileMenuOpen(false)}
       />
       
-      <header className={`fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-lg z-50 transition-all duration-300 ${isScrolled ? 'py-2 shadow-xl' : 'py-3 sm:py-4'}`}>
+      <header className={`fixed top-0 w-full bg-white/70 backdrop-blur-xl backdrop-saturate-150 border-b border-white/60 shadow-[0_4px_24px_rgba(15,23,42,0.08)] z-50 transition-all duration-300 ${isScrolled ? 'py-2' : 'py-3 sm:py-4'}`}>
         <nav className="container mx-auto px-4">
         <div className="flex justify-between items-center">
           {/* Logo Section */}
@@ -85,7 +85,7 @@ const Header = () => {
               <div key={link.href} className="relative group">
                 <a
                   href={link.href}
-                  className={`nav-link flex items-center px-3 xl:px-4 py-2 rounded-lg transition-all duration-300 font-medium text-sm xl:text-base ${
+                  className={`nav-link flex items-center min-h-[44px] px-3 xl:px-4 py-2 rounded-lg transition-all duration-300 font-medium text-sm xl:text-base ${
                     activeSection === link.href
                       ? 'text-primary bg-primary/10 font-semibold'
                       : 'text-gray-600 hover:text-primary hover:bg-gray-50'
@@ -105,7 +105,7 @@ const Header = () => {
           <div className="hidden lg:block">
             <a
               href="#donasi"
-              className="px-4 sm:px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-full font-semibold font-primary text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:from-primary/90 hover:to-secondary/90"
+              className="inline-flex items-center min-h-[44px] px-4 sm:px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-full font-semibold font-primary text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:from-primary/90 hover:to-secondary/90"
               onClick={(e) => handleNavClickInternal(e, '#donasi')}
             >
               Donasi Sekarang
@@ -135,7 +135,7 @@ const Header = () => {
             isMobileMenuOpen ? 'scale-y-100 opacity-100 visible translate-y-0' : 'scale-y-0 opacity-0 invisible -translate-y-2 pointer-events-none'
           }`}
         >
-          <div className="py-6 px-4 bg-white shadow-2xl border-t border-gray-100">
+          <div className="py-6 px-4 bg-white/90 backdrop-blur-xl backdrop-saturate-150 shadow-2xl border-t border-white/60">
             <ul className="space-y-1">
               {navLinks.map((link, index) => (
                 <li
