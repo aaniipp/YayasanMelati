@@ -1,13 +1,15 @@
 import React from 'react';
+import SectionHeading from './SectionHeading';
 
 const Contact = () => {
   return (
     <section id="kontak" className="py-12 sm:py-20 bg-gray-50">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-8 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-4 font-primary">Kontak Kami</h2>
-          <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
-        </div>
+        <SectionHeading
+          className="max-w-4xl mx-auto"
+          title="Kontak Kami"
+          intro="Kunjungi kami di Rawasari, atau hubungi lewat telepon dan WhatsApp."
+        />
         
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-6 sm:gap-8">

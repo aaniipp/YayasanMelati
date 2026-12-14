@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionHeading from './SectionHeading';
 
 const About = () => {
   const aboutCards = [
@@ -75,10 +76,10 @@ const About = () => {
   return (
     <section id="tentang" className="py-12 sm:py-20 bg-gray-50">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-8 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-4 font-primary">Tentang Kami</h2>
-          <div className="w-16 sm:w-24 h-1 bg-primary mx-auto rounded-full"></div>
-        </div>
+        <SectionHeading
+          title="Tentang Kami"
+          intro="Sejak 1990 kami mendampingi anak yatim, piatu, dan dhuafa di Rawasari, Jakarta Pusat."
+        />
         
         {/* About Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16">
@@ -95,7 +96,7 @@ const About = () => {
 
         {/* Legalitas Details */}
         <div className="mb-12 sm:mb-16">
-          <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 sm:mb-8 text-center font-primary">Legalitas Kami</h3>
+          <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 sm:mb-8 font-primary">Legalitas Kami</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {legalitasDetails.map((item, index) => (
               <div key={index} className="bg-white p-4 sm:p-6 rounded-xl shadow-md border-l-4 border-primary">
@@ -109,7 +110,7 @@ const About = () => {
 
         {/* Organization Structure */}
         <div className="organization-structure">
-          <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-8 sm:mb-12 text-center font-primary">Struktur Organisasi</h3>
+          <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-8 sm:mb-12 font-primary">Struktur Organisasi</h3>
           
           {/* Pengawas Section */}
           <div className="mb-8 sm:mb-12">

@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionHeading from './SectionHeading';
 import { copyAccountNumber } from '../utils/clipboardUtils';
 
 const Donation = () => {
@@ -31,17 +32,16 @@ const Donation = () => {
   return (
     <section id="donasi" className="py-12 sm:py-20 bg-gradient-to-br from-blue-900 via-primary to-blue-700 text-white">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-8 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 font-primary">Donasi Sekarang</h2>
-          <div className="w-16 sm:w-24 h-1 bg-white mx-auto rounded-full mb-4 sm:mb-6"></div>
-          <p className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto font-secondary opacity-90 leading-relaxed mobile-normal px-4">
-            Setiap rupiah yang Anda sumbangkan adalah investasi untuk masa depan mereka, membuka pintu harapan bagi generasi yang lebih cerah.
-          </p>
-        </div>
+        <SectionHeading
+          dark
+          className="max-w-4xl mx-auto"
+          title="Donasi Sekarang"
+          intro="Setiap rupiah yang Anda sumbangkan adalah investasi untuk masa depan mereka, membuka pintu harapan bagi generasi yang lebih cerah."
+        />
 
         {/* Bank Accounts */}
         <div className="max-w-4xl mx-auto">
-          <h3 className="text-xl sm:text-2xl font-bold text-center mb-6 sm:mb-8 font-primary">Transfer ke Rekening Kami</h3>
+          <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 font-primary">Transfer ke Rekening Kami</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {bankAccounts.map((bank, index) => (
               <div key={index} className="bg-white/10 backdrop-blur-md rounded-xl p-4 sm:p-6 border border-white/20">

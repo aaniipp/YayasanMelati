@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import SectionHeading from './SectionHeading';
 import { yearsOfService } from '../utils/siteInfo';
 
 const Gallery = () => {
@@ -260,13 +261,11 @@ const Gallery = () => {
   return (
     <section id="galeri" className="py-12 sm:py-20 bg-white">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-8 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-4 font-primary">Galeri Kegiatan</h2>
-          <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-6"></div>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto font-secondary mobile-min">
-            Lihat langsung program-program yang telah kami jalankan dan dampak positif yang dihasilkan untuk anak-anak yatim dan dhuafa.
-          </p>
-        </div>
+        <SectionHeading
+          className="max-w-6xl mx-auto"
+          title="Galeri Kegiatan"
+          intro="Lihat langsung program-program yang telah kami jalankan dan dampak positif yang dihasilkan untuk anak-anak yatim dan dhuafa."
+        />
 
         {/* Activity Slideshow */}
         <div className="max-w-6xl mx-auto">

@@ -85,7 +85,7 @@ const Header = () => {
               <div key={link.href} className="relative group">
                 <a
                   href={link.href}
-                  className={`nav-link flex items-center px-3 xl:px-4 py-2 rounded-lg transition-all duration-300 font-medium text-sm xl:text-base ${
+                  className={`nav-link flex items-center min-h-[44px] px-3 xl:px-4 py-2 rounded-lg transition-all duration-300 font-medium text-sm xl:text-base ${
                     activeSection === link.href
                       ? 'text-primary bg-primary/10 font-semibold'
                       : 'text-gray-600 hover:text-primary hover:bg-gray-50'
@@ -105,7 +105,7 @@ const Header = () => {
           <div className="hidden lg:block">
             <a
               href="#donasi"
-              className="px-4 sm:px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-full font-semibold font-primary text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:from-primary/90 hover:to-secondary/90"
+              className="inline-flex items-center min-h-[44px] px-4 sm:px-6 py-2.5 bg-gradient-to-r from-primary to-secondary text-white rounded-full font-semibold font-primary text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:from-primary/90 hover:to-secondary/90"
               onClick={(e) => handleNavClickInternal(e, '#donasi')}
             >
               Donasi Sekarang
