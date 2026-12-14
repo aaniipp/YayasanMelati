@@ -64,6 +64,17 @@ const Contact = () => {
             </div>
           </div>
 
+          {/* Peta lokasi */}
+          <div className="mt-6 sm:mt-8 rounded-2xl overflow-hidden shadow-lg bg-gray-200">
+            <iframe
+              title="Peta lokasi Yayasan Melati Rawasari"
+              src="https://maps.google.com/maps?q=Jl.%20Rawasari%20Timur%20Gang%20MHT%20No.%2028A%2C%20Cempaka%20Putih%20Timur%2C%20Jakarta%20Pusat&z=16&output=embed"
+              className="w-full h-64 sm:h-80 border-0 block"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+
           {/* WhatsApp Contact */}
           <div className="mt-6 sm:mt-8 bg-gradient-to-r from-green-700 to-green-800 p-6 sm:p-8 rounded-2xl shadow-xl text-white">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
