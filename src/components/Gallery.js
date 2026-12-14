@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { yearsOfService } from '../utils/siteInfo';
 
 const Gallery = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -12,7 +13,7 @@ const Gallery = () => {
   const slides = [
     {
       id: 1,
-      bgColor: 'from-primary to-primary/80',
+      bgColor: 'from-primary to-blue-900',
       category: 'Program Utama',
       title: 'Santunan Hari Raya Idul Fitri',
       description: 'Pembagian santunan dan paket sembako untuk 150+ anak asuh dan warga dhuafa menyambut lebaran 1446 H dengan penuh kebahagiaan.',
@@ -21,7 +22,7 @@ const Gallery = () => {
       image: 'https://via.placeholder.com/600x400/3B82F6/FFFFFF?text=Santunan+Idul+Fitri+1446H',
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
         </svg>
       ),
       gallery: [
@@ -32,7 +33,7 @@ const Gallery = () => {
     },
     {
       id: 2,
-      bgColor: 'from-success to-success/80',
+      bgColor: 'from-green-700 to-green-800',
       category: 'Pendidikan',
       title: 'Beasiswa Pendidikan',
       description: 'Dukungan pendidikan lengkap untuk 75 anak yatim mulai dari SD hingga SMA, meliputi SPP, seragam, dan peralatan sekolah.',
@@ -53,7 +54,7 @@ const Gallery = () => {
     },
     {
       id: 3,
-      bgColor: 'from-warning to-warning/80',
+      bgColor: 'from-amber-700 to-amber-800',
       category: 'Kesejahteraan',
       title: 'Pembagian Sembako',
       description: 'Program rutin setiap 3 bulan dengan distribusi 200 paket sembako untuk anak yayasan, pengurus, dan warga sekitar yang membutuhkan.',
@@ -62,7 +63,7 @@ const Gallery = () => {
       image: 'https://via.placeholder.com/600x400/F59E0B/FFFFFF?text=Pembagian+Sembako',
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h18v18H3zM12 8v8M8 12h8"/>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
         </svg>
       ),
       gallery: [
@@ -73,7 +74,7 @@ const Gallery = () => {
     },
     {
       id: 4,
-      bgColor: 'from-purple-500 to-purple-500/80',
+      bgColor: 'from-purple-700 to-purple-800',
       category: 'Keagamaan',
       title: 'Kegiatan Keagamaan',
       description: 'Program pembelajaran Al-Qur\'an meliputi Iqra, tahsin, hingga murojaah Juz 30 yang dilaksanakan seminggu sekali secara rutin.',
@@ -82,7 +83,7 @@ const Gallery = () => {
       image: 'https://via.placeholder.com/600x400/A855F7/FFFFFF?text=Kegiatan+Keagamaan',
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"/>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
         </svg>
       ),
       gallery: [
@@ -93,7 +94,7 @@ const Gallery = () => {
     },
     {
       id: 5,
-      bgColor: 'from-accent to-accent/80',
+      bgColor: 'from-red-700 to-red-800',
       category: 'Qurban',
       title: 'Qurban Idul Adha',
       description: 'Pelaksanaan pemotongan hewan qurban dan distribusi daging kepada 300+ penerima manfaat di wilayah Jakarta Pusat dan sekitarnya.',
@@ -102,8 +103,7 @@ const Gallery = () => {
       image: 'https://via.placeholder.com/600x400/DC2626/FFFFFF?text=Qurban+Idul+Adha',
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-          <circle cx="12" cy="7" r="4"/>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
         </svg>
       ),
       gallery: [
@@ -118,7 +118,7 @@ const Gallery = () => {
     {
       icon: (
         <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
         </svg>
       ),
       bgColor: 'bg-primary/10',
@@ -139,7 +139,7 @@ const Gallery = () => {
     {
       icon: (
         <svg className="w-8 h-8 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h18v18H3zM12 8v8M8 12h8"/>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
         </svg>
       ),
       bgColor: 'bg-warning/10',
@@ -149,11 +149,11 @@ const Gallery = () => {
     {
       icon: (
         <svg className="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"/>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
         </svg>
       ),
       bgColor: 'bg-purple-500/10',
-      number: '34',
+      number: `${yearsOfService()}`,
       label: 'Tahun Pengabdian'
     }
   ];
@@ -258,9 +258,9 @@ const Gallery = () => {
   }, [currentSlide, isAutoPlay]);
 
   return (
-    <section id="galeri" className="py-20 bg-white">
+    <section id="galeri" className="py-12 sm:py-20 bg-white">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-center mb-8 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-4 font-primary">Galeri Kegiatan</h2>
           <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-6"></div>
           <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto font-secondary mobile-min">
@@ -276,9 +276,9 @@ const Gallery = () => {
               <div className="flex items-center space-x-2">
                 <button
                   onClick={toggleAutoPlay}
-                  className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary/50"
-                  title={isAutoPlay ? 'Pause' : 'Play'}
-                  aria-label={isAutoPlay ? 'Pause slideshow' : 'Play slideshow'}
+                  className="w-11 h-11 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  title={isAutoPlay ? 'Jeda' : 'Putar'}
+                  aria-label={isAutoPlay ? 'Jeda slideshow' : 'Putar slideshow'}
                 >
                   {isAutoPlay ? (
                     <svg className="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -292,9 +292,21 @@ const Gallery = () => {
                   )}
                 </button>
               </div>
-              <div className="text-sm text-gray-500 font-secondary font-medium">
-                <span className="sr-only">Slide</span>
-                {currentSlide + 1} <span aria-hidden="true">/</span> {slides.length}
+              <div className="flex items-center gap-2">
+                <button className="w-11 h-11 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" onClick={goToPrevSlide} aria-label="Slide sebelumnya">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                </button>
+                <div className="min-w-[3rem] text-center text-sm text-gray-600 font-secondary font-medium">
+                  <span className="sr-only">Slide</span>
+                  {currentSlide + 1} <span aria-hidden="true">/</span> {slides.length}
+                </div>
+                <button className="w-11 h-11 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" onClick={goToNextSlide} aria-label="Slide berikutnya">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
               </div>
             </div>
 
@@ -349,79 +361,47 @@ const Gallery = () => {
                           <p className="text-xs sm:text-sm font-semibold mb-2 opacity-80">Galeri Foto:</p>
                           <div className="grid grid-cols-3 gap-1 sm:gap-2">
                             {slide.gallery.map((img, imgIndex) => (
-                              <div key={imgIndex} className="relative group cursor-pointer touch-manipulation">
+                              <div key={imgIndex}>
                                 <img
                                   src={img}
                                   alt={`${slide.title} ${imgIndex + 1}`}
-                                  className="w-full h-16 sm:h-20 object-cover rounded-lg transition-transform duration-300 group-hover:scale-105"
+                                  className="w-full h-16 sm:h-20 object-cover rounded-lg"
                                   loading="lazy"
                                 />
-                                <div className="absolute inset-0 bg-black/40 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                  <svg className="w-4 h-4 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                                  </svg>
-                                </div>
                               </div>
                             ))}
                           </div>
                         </div>
                       </div>
                     </div>
-                    <div className="bg-gray-200 h-48 sm:h-64 md:h-auto flex items-center justify-center slide-content-right relative group">
+                    <div className="bg-gray-200 h-48 sm:h-64 md:h-auto flex items-center justify-center slide-content-right">
                       <img src={slide.image} alt={slide.title} className="w-full h-full object-cover" loading="lazy" />
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
-                        <button className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-2 sm:p-3 bg-white/90 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-300 focus:outline-none focus:ring-2 focus:ring-white/50">
-                          <svg className="w-4 h-4 sm:w-6 sm:h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                          </svg>
-                        </button>
-                      </div>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Enhanced Navigation Arrows */}
-            <button
-              className="slideshow-nav-btn absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-2 sm:p-3 md:p-4 rounded-full shadow-lg z-10 transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-110 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-white/50 active:scale-95"
-              onClick={goToPrevSlide}
-              aria-label="Previous slide"
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"/>
-              </svg>
-            </button>
-            <button
-              className="slideshow-nav-btn absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-2 sm:p-3 md:p-4 rounded-full shadow-lg z-10 transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:scale-110 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-white/50 active:scale-95"
-              onClick={goToNextSlide}
-              aria-label="Next slide"
-            >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/>
-              </svg>
-            </button>
-
             {/* Enhanced Slide Indicators */}
-            <div className="flex justify-center mt-3 sm:mt-4 md:mt-6 gap-1.5 sm:gap-2" role="tablist" aria-label="Slide indicators">
-              {slides.map((_, index) => (
+            <div className="flex justify-center mt-2 sm:mt-4" role="tablist" aria-label="Pilih slide">
+              {slides.map((slide, index) => (
                 <button
                   key={index}
-                  className={`slide-indicator transition-all duration-300 ease-in-out will-change-transform will-change-opacity cursor-pointer touch-manipulation ${
-                    index === currentSlide
-                      ? 'bg-primary shadow-sm w-6 sm:w-8 h-2 sm:h-3'
-                      : 'bg-gray-300 hover:bg-gray-400 w-3 sm:w-4 h-2 sm:h-3'
-                  } rounded-full`}
+                  className="group w-11 h-11 flex items-center justify-center touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full"
                   onClick={() => goToSlide(index)}
-                  aria-label={`Go to slide ${index + 1}`}
+                  aria-label={`Slide ${index + 1}: ${slide.title}`}
                   aria-selected={index === currentSlide}
                   role="tab"
-                />
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`block h-2.5 rounded-full transition-all duration-300 ${
+                      index === currentSlide ? 'w-8 bg-primary' : 'w-2.5 bg-gray-300 group-hover:bg-gray-400'
+                    }`}
+                  />
+                </button>
               ))}
             </div>
-
           </div>
 
           {/* Enhanced Program Stats */}

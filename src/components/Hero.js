@@ -1,5 +1,6 @@
 import React from 'react';
 import { smoothScrollTo } from '../utils/scrollUtils';
+import { yearsOfService } from '../utils/siteInfo';
 
 const Hero = () => {
   const handleDonasiClick = (e) => {
@@ -12,9 +13,14 @@ const Hero = () => {
     smoothScrollTo('#tentang');
   };
 
+  const stats = [
+    { number: `${yearsOfService()}`, label: 'Tahun Pengabdian' },
+    { number: '500+', label: 'Anak Asuh' },
+    { number: '5', label: 'Program Aktif' }
+  ];
+
   return (
-    <section id="beranda" className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-primary via-secondary to-accent text-white">
-      <div className="absolute inset-0 bg-black/20"></div>
+    <section id="beranda" className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-primary to-blue-700 text-white pt-24 pb-12 sm:py-0">
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-5xl mx-auto text-center animate-fade-in-up px-4">
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 sm:mb-6 font-primary leading-tight">
@@ -41,20 +47,14 @@ const Hero = () => {
           </div>
           
           {/* Additional Info Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12 sm:mt-16 px-4">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 text-center">
-              <div className="text-2xl sm:text-3xl mb-2">34+</div>
-              <div className="text-sm sm:text-base opacity-90">Tahun Pengabdian</div>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 text-center">
-              <div className="text-2xl sm:text-3xl mb-2">500+</div>
-              <div className="text-sm sm:text-base opacity-90">Anak Asuh</div>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 text-center">
-              <div className="text-2xl sm:text-3xl mb-2">5</div>
-              <div className="text-sm sm:text-base opacity-90">Program Aktif</div>
-            </div>
-          </div>
+          <dl className="grid grid-cols-3 gap-2 sm:gap-4 mt-10 sm:mt-16 sm:px-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse bg-white/10 rounded-xl px-2 py-3 sm:p-6 text-center">
+                <dt className="text-xs sm:text-base opacity-90 leading-snug">{stat.label}</dt>
+                <dd className="text-2xl sm:text-3xl font-bold font-primary mb-1 sm:mb-2">{stat.number}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

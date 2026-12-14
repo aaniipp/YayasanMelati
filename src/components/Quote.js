@@ -2,10 +2,10 @@ import React from 'react';
 
 const Quote = () => {
   return (
-    <section className="py-20 bg-gradient-to-br from-primary/5 to-secondary/5">
+    <section className="py-12 sm:py-20 bg-gradient-to-br from-primary/5 to-secondary/5">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-white p-8 md:p-12 rounded-2xl shadow-xl border-l-4 border-primary">
+          <div className="bg-white p-6 sm:p-8 md:p-12 rounded-2xl shadow-xl border-l-4 border-primary">
             <div className="flex items-center mb-6">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-4">
                 <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">

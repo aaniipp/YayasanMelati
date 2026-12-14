@@ -14,20 +14,20 @@ const Header = () => {
         requestAnimationFrame(() => {
           setIsScrolled(window.scrollY > 10);
           
-          // Update active section based on scroll position
+          // Update active section: the last section whose top has passed
+          // the bottom edge of the fixed header (plus a small margin).
           const sections = ['#beranda', '#tentang', '#kegiatan', '#galeri', '#donasi', '#kontak'];
-          const scrollPosition = window.scrollY + 100;
-          
+          const header = document.querySelector('header');
+          const line = (header ? header.offsetHeight : 80) + 24;
+          const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+          let current = sections[0];
           for (const section of sections) {
             const element = document.querySelector(section);
-            if (element) {
-              const { offsetTop, offsetHeight } = element;
-              if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-                setActiveSection(section);
-                break;
-              }
+            if (element && element.getBoundingClientRect().top <= line) {
+              current = section;
             }
           }
+          setActiveSection(atBottom ? sections[sections.length - 1] : current);
           
           ticking = false;
         });

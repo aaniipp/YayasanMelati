@@ -1,5 +1,6 @@
 import React from 'react';
 import { handleNavClick } from '../utils/scrollUtils';
+import { currentYear } from '../utils/siteInfo';
 
 const Footer = () => {
   const quickLinks = [
@@ -32,12 +33,12 @@ const Footer = () => {
           
           <div className="footer-section">
             <h4 className="text-lg font-bold mb-4 font-primary">Link Cepat</h4>
-            <ul className="space-y-2">
+            <ul>
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <a 
                     href={link.href} 
-                    className="text-gray-300 hover:text-white transition-colors mobile-min"
+                    className="inline-flex items-center min-h-[44px] text-gray-300 hover:text-white transition-colors mobile-min"
                     onClick={(e) => handleNavClick(e, link.href)}
                   >
                     {link.text}
@@ -68,7 +69,7 @@ const Footer = () => {
         </div>
         
         <div className="border-t border-gray-700 pt-8 text-center">
-          <p className="text-gray-400 mobile-min">&copy; 2024 Yayasan Santunan Anak Yatim Piatu dan Dhuafa Melati Rawasari. All rights reserved.</p>
+          <p className="text-gray-400 mobile-min">&copy; {currentYear()} Yayasan Santunan Anak Yatim Piatu dan Dhuafa Melati Rawasari. All rights reserved.</p>
         </div>
       </div>
     </footer>
