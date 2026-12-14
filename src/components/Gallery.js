@@ -259,16 +259,15 @@ const Gallery = () => {
   }, [currentSlide, isAutoPlay]);
 
   return (
-    <section id="galeri" className="py-12 sm:py-20 bg-white">
+    <section id="galeri" className="py-12 sm:py-20 bg-gray-50">
       <div className="container mx-auto px-4">
         <SectionHeading
-          className="max-w-6xl mx-auto"
           title="Galeri Kegiatan"
           intro="Lihat langsung program-program yang telah kami jalankan dan dampak positif yang dihasilkan untuk anak-anak yatim dan dhuafa."
         />
 
         {/* Activity Slideshow */}
-        <div className="max-w-6xl mx-auto">
+        <div>
           <div className="relative">
             {/* Enhanced Controls Bar */}
             <div className="flex justify-between items-center mb-4 px-2">

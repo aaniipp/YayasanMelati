@@ -6,12 +6,11 @@ const Contact = () => {
     <section id="kontak" className="py-12 sm:py-20 bg-gray-50">
       <div className="container mx-auto px-4">
         <SectionHeading
-          className="max-w-4xl mx-auto"
           title="Kontak Kami"
           intro="Kunjungi kami di Rawasari, atau hubungi lewat telepon dan WhatsApp."
         />
         
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl">
           <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
             {/* Contact Info Card */}
             <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">

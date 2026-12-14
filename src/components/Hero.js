@@ -1,66 +1,97 @@
 import React from 'react';
 import { smoothScrollTo } from '../utils/scrollUtils';
-import { yearsOfService } from '../utils/siteInfo';
+import { yearsOfService, bankAccounts } from '../utils/siteInfo';
+import CopyButton from './CopyButton';
 
 const Hero = () => {
-  const handleDonasiClick = (e) => {
+  const scrollTo = (id) => (e) => {
     e.preventDefault();
-    smoothScrollTo('#donasi');
-  };
-
-  const handleTentangClick = (e) => {
-    e.preventDefault();
-    smoothScrollTo('#tentang');
+    smoothScrollTo(id);
   };
 
   const stats = [
-    { number: '1990', label: 'Berdiri Sejak' },
-    { number: '500+', label: 'Anak Asuh' },
-    { number: '5', label: 'Program Aktif' }
+    { number: '1990', label: 'Berdiri sejak' },
+    { number: '500+', label: 'Anak asuh' },
+    { number: '5', label: 'Program rutin' }
   ];
 
   return (
-    <section id="beranda" className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-primary to-blue-700 text-white pt-24 pb-12 sm:py-0">
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-4xl mx-auto text-center animate-fade-in-up px-2 sm:px-4">
-          <p className="text-sm sm:text-base font-semibold text-blue-100 mb-3 sm:mb-4 font-primary">
-            Yayasan Santunan Anak Yatim Piatu dan Dhuafa Melati Rawasari
-          </p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 font-primary leading-tight">
-            {yearsOfService()} tahun mendampingi anak yatim dan dhuafa di Rawasari
-          </h1>
-          <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-8 font-secondary text-blue-50 leading-relaxed max-w-2xl mx-auto">
-            Berbagi kebahagiaan, menebar harapan untuk masa depan yang lebih cerah
-          </p>
-          <div className="flex flex-col sm:flex-row gap-2 sm:gap-6 justify-center items-center">
+    <section id="beranda" className="bg-blue-900 text-white pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
+      <div className="container mx-auto px-4">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Pesan utama */}
+          <div className="lg:col-span-7 animate-fade-in-up">
+            <p className="text-sm sm:text-base font-semibold text-blue-200 mb-4 font-primary">
+              Yayasan Santunan Anak Yatim Piatu dan Dhuafa Melati Rawasari
+            </p>
+            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold font-primary leading-[1.05] mb-5 sm:mb-6">
+              {yearsOfService()} tahun mendampingi anak yatim dan dhuafa di Rawasari
+            </h1>
+            <p className="text-lg sm:text-xl text-blue-100 leading-relaxed max-w-xl mb-8">
+              Berbagi kebahagiaan, menebar harapan untuk masa depan yang lebih cerah.
+            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+              <a
+                href="#donasi"
+                onClick={scrollTo('#donasi')}
+                className="inline-flex justify-center items-center px-8 py-4 bg-white text-blue-900 hover:bg-blue-50 rounded-full font-bold font-primary text-base lg:text-lg shadow-lg transition-colors"
+              >
+                Donasi Sekarang
+              </a>
+              <a
+                href="#tentang"
+                onClick={scrollTo('#tentang')}
+                className="inline-flex justify-center items-center min-h-[44px] px-2 font-semibold font-primary text-white underline-offset-4 hover:underline"
+              >
+                Kenali kami lebih dulu
+                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </a>
+            </div>
+
+            <dl className="grid grid-cols-3 mt-10 sm:mt-14 pt-6 border-t border-white/20 max-w-xl">
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col-reverse">
+                  <dt className="text-sm text-blue-200">{stat.label}</dt>
+                  <dd className="text-3xl sm:text-4xl font-bold font-primary mb-1">{stat.number}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Panel rekening donasi */}
+          <aside className="lg:col-span-5 bg-white text-gray-900 rounded-2xl shadow-2xl p-6 sm:p-8" aria-labelledby="hero-rekening">
+            <h2 id="hero-rekening" className="text-xl sm:text-2xl font-bold font-primary mb-1">Salurkan donasi</h2>
+            <p className="text-gray-600 mb-5">Transfer ke salah satu rekening yayasan:</p>
+            <ul className="divide-y divide-gray-200">
+              {bankAccounts.map((bank) => (
+                <li key={bank.shortName} className="py-4 first:pt-0">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-sm text-gray-500">{bank.name} · kode {bank.code}</p>
+                      <p className="text-2xl font-bold font-primary tracking-wide text-blue-900 tabular-nums">{bank.number}</p>
+                      <p className="text-sm text-gray-600">a.n. {bank.accountName}</p>
+                    </div>
+                    <CopyButton
+                      value={bank.number}
+                      className="flex-shrink-0 inline-flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold text-blue-900 bg-blue-50 hover:bg-blue-100 transition-colors"
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
             <a
               href="#donasi"
-              className="w-full sm:w-auto px-8 py-3 sm:py-4 bg-white text-primary hover:bg-blue-50 rounded-full font-bold font-primary text-base lg:text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
-              onClick={handleDonasiClick}
+              onClick={scrollTo('#donasi')}
+              className="mt-2 inline-flex items-center min-h-[44px] text-sm font-semibold text-blue-800 hover:underline underline-offset-4"
             >
-              Donasi Sekarang
-            </a>
-            <a
-              href="#tentang"
-              className="inline-flex items-center min-h-[44px] px-2 text-white font-semibold font-primary underline-offset-4 hover:underline"
-              onClick={handleTentangClick}
-            >
-              Kenali kami lebih dulu
+              Cara konfirmasi transfer
               <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"/>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/>
               </svg>
             </a>
-          </div>
-          
-          {/* Additional Info Cards */}
-          <dl className="grid grid-cols-3 mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-white/20 divide-x divide-white/20 max-w-2xl mx-auto">
-            {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse px-2 text-center">
-                <dt className="text-xs sm:text-base text-blue-100 leading-snug">{stat.label}</dt>
-                <dd className="text-2xl sm:text-3xl font-bold font-primary mb-1 sm:mb-2">{stat.number}</dd>
-              </div>
-            ))}
-          </dl>
+          </aside>
         </div>
       </div>
     </section>
