@@ -1,4 +1,5 @@
 import React from 'react';
+import Glow from './Glow';
 import SectionHeading from './SectionHeading';
 import CopyButton from './CopyButton';
 import { bankAccounts } from '../utils/siteInfo';
@@ -7,8 +8,9 @@ const CONFIRM_FORMAT = 'Nama#Jumlah#Program#Tanggal Transfer';
 
 const Donation = () => {
   return (
-    <section id="donasi" className="py-14 sm:py-20 bg-blue-900 text-white">
-      <div className="container mx-auto px-4">
+    <section id="donasi" className="relative overflow-hidden py-14 sm:py-20 bg-blue-950 text-white">
+      <Glow variant="dark" />
+      <div className="relative container mx-auto px-4">
         <SectionHeading
           dark
           title="Donasi Sekarang"
@@ -18,17 +20,17 @@ const Donation = () => {
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Rekening */}
           <div className="lg:col-span-7">
-            <h3 className="text-lg sm:text-xl font-bold mb-4 font-primary text-blue-100">Transfer ke rekening yayasan</h3>
+            <h3 className="text-lg sm:text-xl font-bold mb-4 font-primary text-blue-50">Transfer ke rekening yayasan</h3>
             <div className="grid sm:grid-cols-2 gap-4">
               {bankAccounts.map((bank) => (
-                <div key={bank.shortName} className="bg-white text-gray-900 rounded-xl p-5 sm:p-6 flex flex-col">
-                  <p className="text-sm text-gray-500">{bank.name} · kode {bank.code}</p>
-                  <p className="text-2xl sm:text-3xl font-bold font-primary text-blue-900 tabular-nums mt-1">{bank.number}</p>
-                  <p className="text-sm text-gray-600 mt-1 mb-4">a.n. {bank.accountName}</p>
+                <div key={bank.shortName} className="glass-dark rounded-3xl p-5 sm:p-6 flex flex-col">
+                  <p className="text-sm text-blue-50">{bank.name} · kode {bank.code}</p>
+                  <p className="text-2xl sm:text-3xl font-bold font-primary text-white tabular-nums mt-1">{bank.number}</p>
+                  <p className="text-sm text-blue-50 mt-1 mb-4">a.n. {bank.accountName}</p>
                   <CopyButton
                     value={bank.number}
                     label="Salin nomor rekening"
-                    className="mt-auto inline-flex justify-center items-center min-h-[44px] px-4 rounded-lg font-semibold text-blue-900 bg-blue-50 hover:bg-blue-100 transition-colors"
+                    className="mt-auto inline-flex justify-center items-center min-h-[44px] px-4 rounded-xl font-semibold text-blue-950 bg-white hover:bg-blue-50 transition-colors"
                   />
                 </div>
               ))}
@@ -37,8 +39,8 @@ const Donation = () => {
 
           {/* Konfirmasi */}
           <div className="lg:col-span-5">
-            <h3 className="text-lg sm:text-xl font-bold mb-4 font-primary text-blue-100">Konfirmasi lewat WhatsApp</h3>
-            <div className="rounded-xl border border-white/25 p-5 sm:p-6">
+            <h3 className="text-lg sm:text-xl font-bold mb-4 font-primary text-blue-50">Konfirmasi lewat WhatsApp</h3>
+            <div className="glass-dark rounded-3xl p-5 sm:p-6">
               <p className="leading-relaxed mb-3">
                 Setelah transfer, kirim pesan WhatsApp dengan format:
               </p>
@@ -49,7 +51,7 @@ const Donation = () => {
                   className="inline-flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold text-white hover:bg-white/10 transition-colors"
                 />
               </div>
-              <p className="text-blue-100 leading-relaxed mb-5">
+              <p className="text-blue-50 leading-relaxed mb-5">
                 Kami akan mengirimkan bukti terima kasih dan laporan donasi Anda.
               </p>
               <a

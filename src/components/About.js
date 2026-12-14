@@ -1,4 +1,5 @@
 import React from 'react';
+import Glow from './Glow';
 import SectionHeading from './SectionHeading';
 
 const About = () => {
@@ -61,17 +62,18 @@ const About = () => {
   ];
 
   return (
-    <section id="tentang" className="py-12 sm:py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
+    <section id="tentang" className="relative overflow-hidden py-12 sm:py-20 bg-slate-50">
+      <Glow />
+      <div className="relative container mx-auto px-4">
         <SectionHeading
           title="Tentang Kami"
           intro="Sejak 1990 kami mendampingi anak yatim, piatu, dan dhuafa di Rawasari, Jakarta Pusat."
         />
 
         {/* Visi & Misi */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-12 sm:mb-16">
+        <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-12 sm:mb-16">
           {visiMisi.map((item) => (
-            <div key={item.label} className="border-t-2 border-primary pt-4 sm:pt-6">
+            <div key={item.label} className="glass-light rounded-3xl p-6 sm:p-8">
               <h3 className="text-sm sm:text-base font-semibold text-primary mb-2 sm:mb-3 font-primary">{item.label}</h3>
               <p className="text-xl sm:text-2xl leading-snug text-gray-800 font-primary font-medium">{item.text}</p>
             </div>
@@ -82,12 +84,12 @@ const About = () => {
         <div className="mb-12 sm:mb-16">
           <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-2 font-primary">Legalitas</h3>
           <p className="text-gray-600 mb-4 sm:mb-6 mobile-min">Yayasan terdaftar resmi dan diakui pemerintah.</p>
-          <dl className="grid md:grid-cols-3 bg-white rounded-xl shadow-sm divide-y md:divide-y-0 md:divide-x divide-gray-200">
+          <dl className="grid md:grid-cols-3 glass-light rounded-3xl divide-y md:divide-y-0 md:divide-x divide-blue-100">
             {legalitasDetails.map((item) => (
               <div key={item.title} className="p-4 sm:p-6">
-                <dt className="text-sm text-gray-500 mb-1">{item.title}</dt>
+                <dt className="text-sm text-gray-600 mb-1">{item.title}</dt>
                 <dd className="text-base sm:text-lg font-semibold text-gray-800 font-primary">{item.description}</dd>
-                {item.date && <dd className="text-sm text-gray-500 mt-1">{item.date}</dd>}
+                {item.date && <dd className="text-sm text-gray-600 mt-1">{item.date}</dd>}
               </div>
             ))}
           </dl>
@@ -96,10 +98,10 @@ const About = () => {
         {/* Struktur Organisasi */}
         <div>
           <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 sm:mb-6 font-primary">Struktur Organisasi</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {organizationStructure.map((section) => (
-              <div key={section.group}>
-                <h4 className="text-sm font-semibold text-primary mb-2 sm:mb-3 pb-2 border-b border-gray-200 font-primary">{section.group}</h4>
+              <div key={section.group} className="glass-light rounded-3xl p-5 sm:p-6">
+                <h4 className="text-sm font-semibold text-primary mb-2 sm:mb-3 pb-2 border-b border-blue-100 font-primary">{section.group}</h4>
                 <ul className="space-y-3">
                   {section.people.map((person) => (
                     <li key={person.name}>

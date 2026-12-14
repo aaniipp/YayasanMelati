@@ -1,4 +1,5 @@
 import React from 'react';
+import Glow from './Glow';
 import SectionHeading from './SectionHeading';
 
 const Activities = () => {
@@ -62,23 +63,24 @@ const Activities = () => {
   ];
 
   return (
-    <section id="kegiatan" className="py-12 sm:py-20 bg-white">
-      <div className="container mx-auto px-4">
+    <section id="kegiatan" className="relative overflow-hidden py-12 sm:py-20 bg-white">
+      <Glow />
+      <div className="relative container mx-auto px-4">
         <SectionHeading
           title="Kegiatan Kami"
           intro="Lima program rutin untuk anak asuh, pengurus, dan warga sekitar."
         />
         
-        <ul className="grid md:grid-cols-2 gap-x-12 border-t border-gray-200">
+        <ul className="grid md:grid-cols-2 gap-4 sm:gap-5">
           {activities.map((activity) => (
-            <li key={activity.title} className="flex gap-4 sm:gap-5 py-6 sm:py-8 border-b border-gray-200">
+            <li key={activity.title} className="glass-light rounded-3xl flex gap-4 sm:gap-5 p-5 sm:p-7 transition-transform duration-300 hover:-translate-y-1">
               <div className={`w-12 h-12 sm:w-14 sm:h-14 ${activity.bgColor} rounded-xl flex items-center justify-center flex-shrink-0`}>
                 {activity.icon}
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
                   <h3 className="text-xl sm:text-2xl font-bold text-gray-800 font-primary">{activity.title}</h3>
-                  <span className="text-xs sm:text-sm font-semibold text-blue-900 bg-blue-50 rounded-full px-2.5 py-0.5">{activity.schedule}</span>
+                  <span className="text-xs sm:text-sm font-semibold text-blue-900 bg-blue-100/80 rounded-full px-2.5 py-0.5">{activity.schedule}</span>
                 </div>
                 <p className="text-gray-600 leading-relaxed mobile-min">{activity.description}</p>
               </div>

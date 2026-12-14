@@ -61,7 +61,7 @@ const Header = () => {
         onClick={() => setIsMobileMenuOpen(false)}
       />
       
-      <header className={`fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-lg z-50 transition-all duration-300 ${isScrolled ? 'py-2 shadow-xl' : 'py-3 sm:py-4'}`}>
+      <header className={`fixed top-0 w-full bg-white/70 backdrop-blur-xl backdrop-saturate-150 border-b border-white/60 shadow-[0_4px_24px_rgba(15,23,42,0.08)] z-50 transition-all duration-300 ${isScrolled ? 'py-2' : 'py-3 sm:py-4'}`}>
         <nav className="container mx-auto px-4">
         <div className="flex justify-between items-center">
           {/* Logo Section */}
@@ -135,7 +135,7 @@ const Header = () => {
             isMobileMenuOpen ? 'scale-y-100 opacity-100 visible translate-y-0' : 'scale-y-0 opacity-0 invisible -translate-y-2 pointer-events-none'
           }`}
         >
-          <div className="py-6 px-4 bg-white shadow-2xl border-t border-gray-100">
+          <div className="py-6 px-4 bg-white/90 backdrop-blur-xl backdrop-saturate-150 shadow-2xl border-t border-white/60">
             <ul className="space-y-1">
               {navLinks.map((link, index) => (
                 <li

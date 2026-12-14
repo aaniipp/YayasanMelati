@@ -1,10 +1,12 @@
 import React from 'react';
+import Glow from './Glow';
 import SectionHeading from './SectionHeading';
 
 const Contact = () => {
   return (
-    <section id="kontak" className="py-12 sm:py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
+    <section id="kontak" className="relative overflow-hidden py-12 sm:py-20 bg-slate-50">
+      <Glow />
+      <div className="relative container mx-auto px-4">
         <SectionHeading
           title="Kontak Kami"
           intro="Kunjungi kami di Rawasari, atau hubungi lewat telepon dan WhatsApp."
@@ -13,7 +15,7 @@ const Contact = () => {
         <div className="max-w-5xl">
           <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
             {/* Contact Info Card */}
-            <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="glass-light p-6 sm:p-8 rounded-3xl">
               <div className="flex items-center mb-6">
                 <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
                   <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -41,7 +43,7 @@ const Contact = () => {
               </a>
             </div>
 
-            <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="glass-light p-6 sm:p-8 rounded-3xl">
               <div className="flex items-center mb-6">
                 <div className="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center mr-4">
                   <svg className="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,18 +66,18 @@ const Contact = () => {
           </div>
 
           {/* Peta lokasi */}
-          <div className="mt-6 sm:mt-8 rounded-2xl overflow-hidden shadow-lg bg-gray-200">
+          <div className="mt-6 sm:mt-8 rounded-3xl overflow-hidden glass-light p-2">
             <iframe
               title="Peta lokasi Yayasan Melati Rawasari"
               src="https://maps.google.com/maps?q=Jl.%20Rawasari%20Timur%20Gang%20MHT%20No.%2028A%2C%20Cempaka%20Putih%20Timur%2C%20Jakarta%20Pusat&z=16&output=embed"
-              className="w-full h-64 sm:h-80 border-0 block"
+              className="w-full h-64 sm:h-80 border-0 block rounded-2xl bg-gray-200"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
 
           {/* WhatsApp Contact */}
-          <div className="mt-6 sm:mt-8 bg-gradient-to-r from-green-700 to-green-800 p-6 sm:p-8 rounded-2xl shadow-xl text-white">
+          <div className="mt-6 sm:mt-8 bg-gradient-to-r from-green-700 to-green-800 p-6 sm:p-8 rounded-3xl shadow-xl text-white">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-xl sm:text-2xl font-bold mb-2 font-primary">Butuh Bantuan Cepat?</h3>

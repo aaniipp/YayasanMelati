@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import Glow from './Glow';
 import SectionHeading from './SectionHeading';
 import { yearsOfService } from '../utils/siteInfo';
 
@@ -259,8 +260,9 @@ const Gallery = () => {
   }, [currentSlide, isAutoPlay]);
 
   return (
-    <section id="galeri" className="py-12 sm:py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
+    <section id="galeri" className="relative overflow-hidden py-12 sm:py-20 bg-slate-50">
+      <Glow />
+      <div className="relative container mx-auto px-4">
         <SectionHeading
           title="Galeri Kegiatan"
           intro="Lihat langsung program-program yang telah kami jalankan dan dampak positif yang dihasilkan untuk anak-anak yatim dan dhuafa."
@@ -274,7 +276,7 @@ const Gallery = () => {
               <div className="flex items-center space-x-2">
                 <button
                   onClick={toggleAutoPlay}
-                  className="w-11 h-11 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="w-11 h-11 flex items-center justify-center rounded-full glass-light hover:bg-white text-gray-800 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   title={isAutoPlay ? 'Jeda' : 'Putar'}
                   aria-label={isAutoPlay ? 'Jeda slideshow' : 'Putar slideshow'}
                 >
@@ -291,7 +293,7 @@ const Gallery = () => {
                 </button>
               </div>
               <div className="flex items-center gap-2">
-                <button className="w-11 h-11 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" onClick={goToPrevSlide} aria-label="Slide sebelumnya">
+                <button className="w-11 h-11 flex items-center justify-center rounded-full glass-light hover:bg-white text-gray-800 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" onClick={goToPrevSlide} aria-label="Slide sebelumnya">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"/>
                   </svg>
@@ -300,7 +302,7 @@ const Gallery = () => {
                   <span className="sr-only">Slide</span>
                   {currentSlide + 1} <span aria-hidden="true">/</span> {slides.length}
                 </div>
-                <button className="w-11 h-11 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" onClick={goToNextSlide} aria-label="Slide berikutnya">
+                <button className="w-11 h-11 flex items-center justify-center rounded-full glass-light hover:bg-white text-gray-800 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" onClick={goToNextSlide} aria-label="Slide berikutnya">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/>
                   </svg>
@@ -311,7 +313,7 @@ const Gallery = () => {
             {/* Enhanced Slideshow Container */}
             <div
               ref={slideshowRef}
-              className="relative bg-gray-100 rounded-2xl overflow-hidden shadow-xl touch-pan-y"
+              className="relative bg-gray-100 rounded-3xl overflow-hidden shadow-xl touch-pan-y"
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
@@ -405,7 +407,7 @@ const Gallery = () => {
           {/* Enhanced Program Stats */}
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mt-6 sm:mt-8 md:mt-12">
             {programStats.map((stat, index) => (
-              <div key={index} className="program-stat text-center bg-white p-3 sm:p-4 md:p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] transform hover:-translate-y-1 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary/50">
+              <div key={index} className="program-stat text-center glass-light p-3 sm:p-4 md:p-6 rounded-3xl transition-transform duration-300 hover:-translate-y-1">
                 <div className={`w-10 h-10 sm:w-12 md:w-16 h-10 sm:h-12 md:h-16 ${stat.bgColor} rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3 md:mb-4`}>
                   {stat.icon}
                 </div>
