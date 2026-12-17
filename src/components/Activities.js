@@ -68,12 +68,17 @@ const Activities = () => {
       <div className="relative container mx-auto px-4">
         <SectionHeading
           title="Kegiatan Kami"
-          intro="Lima program rutin untuk anak asuh, pengurus, dan warga sekitar."
+          intro="Lima program rutin yang dibiayai dari donasi: pengajian, biaya sekolah, sembako, santunan hari raya, dan qurban."
         />
         
-        <ul className="grid md:grid-cols-2 gap-4 sm:gap-5">
-          {activities.map((activity) => (
-            <li key={activity.title} className="glass-light rounded-3xl flex gap-4 sm:gap-5 p-5 sm:p-7 transition-transform duration-300 hover:-translate-y-1">
+        <ul className="grid md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
+          {activities.map((activity, i) => (
+            <li
+              key={activity.title}
+              className={`glass-light rounded-3xl flex gap-4 sm:gap-5 p-5 sm:p-7 transition-transform duration-300 hover:-translate-y-1 ${
+                i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+              } ${i === activities.length - 1 ? 'md:col-span-2' : ''}`}
+            >
               <div className={`w-12 h-12 sm:w-14 sm:h-14 ${activity.bgColor} rounded-xl flex items-center justify-center flex-shrink-0`}>
                 {activity.icon}
               </div>

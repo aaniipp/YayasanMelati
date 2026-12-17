@@ -16,7 +16,7 @@ const Header = () => {
           
           // Update active section: the last section whose top has passed
           // the bottom edge of the fixed header (plus a small margin).
-          const sections = ['#beranda', '#tentang', '#kegiatan', '#galeri', '#donasi', '#kontak'];
+          const sections = ['#beranda', '#kegiatan', '#galeri', '#tentang', '#donasi', '#kontak'];
           const header = document.querySelector('header');
           const line = (header ? header.offsetHeight : 80) + 24;
           const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -40,10 +40,10 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { href: '#beranda', text: 'Home' },
-    { href: '#tentang', text: 'Tentang Kami' },
+    { href: '#beranda', text: 'Beranda' },
     { href: '#kegiatan', text: 'Kegiatan' },
     { href: '#galeri', text: 'Galeri' },
+    { href: '#tentang', text: 'Tentang Kami' },
     { href: '#donasi', text: 'Donasi' },
     { href: '#kontak', text: 'Kontak' }
   ];

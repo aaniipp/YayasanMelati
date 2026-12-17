@@ -4,10 +4,10 @@ import { currentYear } from '../utils/siteInfo';
 
 const Footer = () => {
   const quickLinks = [
-    { href: '#beranda', text: 'Home' },
-    { href: '#tentang', text: 'Tentang Kami' },
+    { href: '#beranda', text: 'Beranda' },
     { href: '#kegiatan', text: 'Kegiatan' },
     { href: '#galeri', text: 'Galeri' },
+    { href: '#tentang', text: 'Tentang Kami' },
     { href: '#donasi', text: 'Donasi' },
     { href: '#kontak', text: 'Kontak' }
   ];

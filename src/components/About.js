@@ -62,50 +62,61 @@ const About = () => {
   ];
 
   return (
-    <section id="tentang" className="relative overflow-hidden py-12 sm:py-20 bg-slate-50">
+    <section id="tentang" className="relative overflow-hidden py-12 sm:py-20 bg-white">
       <Glow />
       <div className="relative container mx-auto px-4">
         <SectionHeading
           title="Tentang Kami"
-          intro="Sejak 1990 kami mendampingi anak yatim, piatu, dan dhuafa di Rawasari, Jakarta Pusat."
+          intro="Yayasan resmi yang sejak 1990 mendampingi anak yatim, piatu, dan dhuafa di Rawasari, Jakarta Pusat."
         />
 
-        {/* Visi & Misi */}
-        <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-12 sm:mb-16">
-          {visiMisi.map((item) => (
-            <div key={item.label} className="glass-light rounded-3xl p-6 sm:p-8">
-              <h3 className="text-sm sm:text-base font-semibold text-primary mb-2 sm:mb-3 font-primary">{item.label}</h3>
-              <p className="text-xl sm:text-2xl leading-snug text-gray-800 font-primary font-medium">{item.text}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Legalitas */}
-        <div className="mb-12 sm:mb-16">
-          <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-2 font-primary">Legalitas</h3>
-          <p className="text-gray-600 mb-4 sm:mb-6 mobile-min">Yayasan terdaftar resmi dan diakui pemerintah.</p>
-          <dl className="grid md:grid-cols-3 glass-light rounded-3xl divide-y md:divide-y-0 md:divide-x divide-blue-100">
-            {legalitasDetails.map((item) => (
-              <div key={item.title} className="p-4 sm:p-6">
-                <dt className="text-sm text-gray-600 mb-1">{item.title}</dt>
-                <dd className="text-base sm:text-lg font-semibold text-gray-800 font-primary">{item.description}</dd>
-                {item.date && <dd className="text-sm text-gray-600 mt-1">{item.date}</dd>}
+        <div className="grid lg:grid-cols-12 gap-4 sm:gap-6">
+          {/* Visi & Misi */}
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4 sm:gap-6">
+            {visiMisi.map((item) => (
+              <div key={item.label} className="glass-light rounded-3xl p-6 sm:p-7">
+                <h3 className="text-sm sm:text-base font-semibold text-primary mb-2 font-primary">{item.label}</h3>
+                <p className="text-lg sm:text-xl leading-snug text-gray-800 font-primary font-medium">{item.text}</p>
               </div>
             ))}
-          </dl>
+          </div>
+
+          {/* Legalitas */}
+          <div className="lg:col-span-5 glass-light rounded-3xl p-6 sm:p-7">
+            <h3 className="text-sm sm:text-base font-semibold text-primary mb-3 font-primary">Legalitas</h3>
+            <dl className="space-y-3">
+              {legalitasDetails.map((item) => (
+                <div key={item.title} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-4">
+                  <dt className="text-sm text-gray-600">{item.title}</dt>
+                  <dd className="font-semibold text-gray-800 font-primary sm:text-right">
+                    {item.description}
+                    {item.date && <span className="block text-sm font-normal text-gray-600">{item.date}</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
 
-        {/* Struktur Organisasi */}
-        <div>
-          <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 sm:mb-6 font-primary">Struktur Organisasi</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Struktur Organisasi: dilipat supaya halaman tidak terlalu panjang */}
+        <details className="group mt-4 sm:mt-6 glass-light rounded-3xl">
+          <summary className="flex items-center justify-between gap-4 min-h-[44px] px-6 sm:px-7 py-4 cursor-pointer list-none rounded-3xl font-semibold text-gray-800 font-primary [&::-webkit-details-marker]:hidden">
+            <span>
+              Struktur organisasi
+              <span className="block text-sm font-normal text-gray-600">Pengawas, pembina, dan pengurus yayasan</span>
+            </span>
+            <svg className="w-5 h-5 text-primary flex-shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 px-6 sm:px-7 pb-6 sm:pb-7 pt-2 border-t border-blue-100">
             {organizationStructure.map((section) => (
-              <div key={section.group} className="glass-light rounded-3xl p-5 sm:p-6">
-                <h4 className="text-sm font-semibold text-primary mb-2 sm:mb-3 pb-2 border-b border-blue-100 font-primary">{section.group}</h4>
-                <ul className="space-y-3">
+              <div key={section.group} className="pt-4">
+                <h4 className="text-sm font-semibold text-primary mb-2 font-primary">{section.group}</h4>
+                <ul className="space-y-2">
                   {section.people.map((person) => (
                     <li key={person.name}>
-                      <p className="text-base sm:text-lg font-semibold text-gray-800 font-primary">{person.name}</p>
+                      <p className="font-semibold text-gray-800">{person.name}</p>
                       {person.role !== section.group && (
                         <p className="text-sm text-gray-600">{person.role}</p>
                       )}
@@ -115,7 +126,7 @@ const About = () => {
               </div>
             ))}
           </div>
-        </div>
+        </details>
       </div>
     </section>
   );

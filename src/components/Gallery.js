@@ -21,17 +21,13 @@ const Gallery = () => {
       description: 'Pembagian santunan dan paket sembako untuk 150+ anak asuh dan warga dhuafa menyambut lebaran 1446 H dengan penuh kebahagiaan.',
       date: 'April 2024',
       beneficiaries: '150+ Penerima Manfaat',
-      image: 'https://via.placeholder.com/600x400/3B82F6/FFFFFF?text=Santunan+Idul+Fitri+1446H',
+      image: `${process.env.PUBLIC_URL}/images/idul-fitri.jpg`,
+      imageAlt: "Keluarga Indonesia berbusana lebaran berkumpul di luar rumah",
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
         </svg>
-      ),
-      gallery: [
-        'https://via.placeholder.com/400x300/3B82F6/FFFFFF?text=Idul+Fitri+1',
-        'https://via.placeholder.com/400x300/3B82F6/FFFFFF?text=Idul+Fitri+2',
-        'https://via.placeholder.com/400x300/3B82F6/FFFFFF?text=Idul+Fitri+3'
-      ]
+      )
     },
     {
       id: 2,
@@ -41,18 +37,14 @@ const Gallery = () => {
       description: 'Dukungan pendidikan lengkap untuk 75 anak yatim mulai dari SD hingga SMA, meliputi SPP, seragam, dan peralatan sekolah.',
       date: 'Tahun Ajaran 2023/2024',
       beneficiaries: '75 Anak Penerima Beasiswa',
-      image: 'https://via.placeholder.com/600x400/10B981/FFFFFF?text=Beasiswa+Pendidikan',
+      image: `${process.env.PUBLIC_URL}/images/pendidikan.jpg`,
+      imageAlt: "Anak-anak sekolah berseragam pramuka di halaman sekolah",
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M22 10v6M2 10l10-5 10 5-10 5z"/>
           <path d="M6 12v5c3 3 9 3 12 0v-5"/>
         </svg>
-      ),
-      gallery: [
-        'https://via.placeholder.com/400x300/10B981/FFFFFF?text=Beasiswa+1',
-        'https://via.placeholder.com/400x300/10B981/FFFFFF?text=Beasiswa+2',
-        'https://via.placeholder.com/400x300/10B981/FFFFFF?text=Beasiswa+3'
-      ]
+      )
     },
     {
       id: 3,
@@ -62,17 +54,13 @@ const Gallery = () => {
       description: 'Program rutin setiap 3 bulan dengan distribusi 200 paket sembako untuk anak yayasan, pengurus, dan warga sekitar yang membutuhkan.',
       date: 'Setiap Kuartal',
       beneficiaries: '200+ Paket Sembako',
-      image: 'https://via.placeholder.com/600x400/F59E0B/FFFFFF?text=Pembagian+Sembako',
+      image: `${process.env.PUBLIC_URL}/images/sembako.jpg`,
+      imageAlt: "Relawan memilah bahan makanan untuk dibagikan",
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
         </svg>
-      ),
-      gallery: [
-        'https://via.placeholder.com/400x300/F59E0B/FFFFFF?text=Sembako+1',
-        'https://via.placeholder.com/400x300/F59E0B/FFFFFF?text=Sembako+2',
-        'https://via.placeholder.com/400x300/F59E0B/FFFFFF?text=Sembako+3'
-      ]
+      )
     },
     {
       id: 4,
@@ -82,17 +70,13 @@ const Gallery = () => {
       description: 'Program pembelajaran Al-Qur\'an meliputi Iqra, tahsin, hingga murojaah Juz 30 yang dilaksanakan seminggu sekali secara rutin.',
       date: 'Setiap Minggu',
       beneficiaries: '50+ Santri Aktif',
-      image: 'https://via.placeholder.com/600x400/A855F7/FFFFFF?text=Kegiatan+Keagamaan',
+      image: `${process.env.PUBLIC_URL}/images/pengajian.jpg`,
+      imageAlt: "Anak-anak membaca Al-Qur'an bersama di malam hari",
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
         </svg>
-      ),
-      gallery: [
-        'https://via.placeholder.com/400x300/A855F7/FFFFFF?text=Keagamaan+1',
-        'https://via.placeholder.com/400x300/A855F7/FFFFFF?text=Keagamaan+2',
-        'https://via.placeholder.com/400x300/A855F7/FFFFFF?text=Keagamaan+3'
-      ]
+      )
     },
     {
       id: 5,
@@ -102,17 +86,13 @@ const Gallery = () => {
       description: 'Pelaksanaan pemotongan hewan qurban dan distribusi daging kepada 300+ penerima manfaat di wilayah Jakarta Pusat dan sekitarnya.',
       date: 'Idul Adha 1444 H',
       beneficiaries: '8 Ekor Sapi & 15 Kambing',
-      image: 'https://via.placeholder.com/600x400/DC2626/FFFFFF?text=Qurban+Idul+Adha',
+      image: `${process.env.PUBLIC_URL}/images/qurban.jpg`,
+      imageAlt: "Domba kurban dirawat sebelum Idul Adha",
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
         </svg>
-      ),
-      gallery: [
-        'https://via.placeholder.com/400x300/DC2626/FFFFFF?text=Qurban+1',
-        'https://via.placeholder.com/400x300/DC2626/FFFFFF?text=Qurban+2',
-        'https://via.placeholder.com/400x300/DC2626/FFFFFF?text=Qurban+3'
-      ]
+      )
     }
   ];
 
@@ -355,27 +335,11 @@ const Gallery = () => {
                             <span>{slide.beneficiaries}</span>
                           </div>
                         </div>
-                        
-                        {/* Enhanced Thumbnail Gallery */}
-                        <div className="mt-4 sm:mt-6">
-                          <p className="text-xs sm:text-sm font-semibold mb-2 opacity-80">Galeri Foto:</p>
-                          <div className="grid grid-cols-3 gap-1 sm:gap-2">
-                            {slide.gallery.map((img, imgIndex) => (
-                              <div key={imgIndex}>
-                                <img
-                                  src={img}
-                                  alt={`${slide.title} ${imgIndex + 1}`}
-                                  className="w-full h-16 sm:h-20 object-cover rounded-lg"
-                                  loading="lazy"
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
                       </div>
                     </div>
-                    <div className="bg-gray-200 h-48 sm:h-64 md:h-auto flex items-center justify-center slide-content-right">
-                      <img src={slide.image} alt={slide.title} className="w-full h-full object-cover" loading="lazy" />
+                    <div className="relative bg-gray-200 h-56 sm:h-72 md:h-auto slide-content-right">
+                      <img src={slide.image} alt={slide.imageAlt} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                      <span className="absolute bottom-3 right-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white">Foto ilustrasi</span>
                     </div>
                   </div>
                 </div>
