@@ -12,8 +12,8 @@ const Contact = () => {
           intro="Kunjungi kami di Rawasari, atau hubungi lewat telepon dan WhatsApp."
         />
         
-        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8">
-          <div className="lg:col-span-5 grid md:grid-cols-2 lg:grid-cols-1 gap-6 sm:gap-8 content-start">
+        <div>
+          <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
             {/* Contact Info Card */}
             <div className="glass-light p-6 sm:p-8 rounded-3xl">
               <div className="flex items-center mb-6">
@@ -65,16 +65,6 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Peta lokasi */}
-          <div className="lg:col-span-7 rounded-3xl overflow-hidden glass-light p-2 flex">
-            <iframe
-              title="Peta lokasi Yayasan Melati Rawasari"
-              src="https://maps.google.com/maps?q=Jl.%20Rawasari%20Timur%20Gang%20MHT%20No.%2028A%2C%20Cempaka%20Putih%20Timur%2C%20Jakarta%20Pusat&z=16&output=embed"
-              className="w-full h-64 sm:h-80 lg:h-auto lg:min-h-[24rem] border-0 block rounded-2xl bg-gray-200"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
         </div>
 
         {/* WhatsApp Contact */}
