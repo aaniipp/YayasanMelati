@@ -118,7 +118,7 @@ const Header = () => {
               isMobileMenuOpen ? 'bg-gray-100' : 'hover:bg-gray-100'
             }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label="Buka menu"
             aria-expanded={isMobileMenuOpen}
           >
             <div className={`relative w-6 h-5 flex flex-col justify-center items-center transition-all duration-600 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] ${isMobileMenuOpen ? 'transform scale-110' : 'transform scale-100'}`}>

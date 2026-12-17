@@ -75,7 +75,6 @@ const Hero = () => {
                 <span className="block font-semibold font-primary">Pengajian rutin</span>
                 Iqra, tahsin, dan murojaah setiap minggu
               </span>
-              <span className="rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white flex-shrink-0">Foto ilustrasi</span>
             </figcaption>
           </figure>
         </div>

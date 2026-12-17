@@ -27,12 +27,12 @@ const Footer = () => {
               <h3 className="text-xl font-bold font-primary">Yayasan Melati Rawasari</h3>
             </div>
             <p className="text-gray-300 leading-relaxed mobile-min">
-              Yayasan Santunan Anak Yatim Piatu dan Dhuafa Melati Rawasari telah berdedikasi sejak tahun 1990 untuk membantu anak-anak yang membutuhkan.
+              Yayasan Santunan Anak Yatim Piatu dan Dhuafa Melati Rawasari mendampingi anak yatim, piatu, dan dhuafa di Jakarta Pusat sejak 1990.
             </p>
           </div>
           
           <div className="footer-section">
-            <h4 className="text-lg font-bold mb-4 font-primary">Link Cepat</h4>
+            <h4 className="text-lg font-bold mb-4 font-primary">Menu</h4>
             <ul>
               {quickLinks.map((link) => (
                 <li key={link.href}>

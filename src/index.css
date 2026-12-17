@@ -58,34 +58,63 @@
   }
 }
 
-/* Enhanced Slideshow styles */
-.slide {
-  display: none;
+/* Slideshow galeri: semua slide ditumpuk di satu sel grid supaya tinggi tetap,
+   lalu berganti dengan crossfade, teks muncul bertahap, dan foto sedikit zoom-out */
+.slides-stack {
+  display: grid;
+}
+
+.slide-item {
+  grid-area: 1 / 1;
   opacity: 0;
-  transition: all 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  transform: translateX(100%);
-  will-change: transform, opacity;
+  visibility: hidden;
+  /* slide yang keluar tetap terlihat di bawah sampai slide baru selesai muncul, supaya tidak ada kilatan terang */
+  transition: opacity 0s linear 800ms, visibility 0s linear 800ms;
 }
 
-.slide.active {
-  display: block;
+.slide-item.is-active {
   opacity: 1;
-  transform: translateX(0);
+  visibility: visible;
   z-index: 1;
+  transition: opacity 800ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
 }
 
-.slide.prev {
-  transform: translateX(-100%);
+/* teks slide yang keluar hilang cepat supaya tidak bertumpuk dengan teks baru */
+.slide-stagger > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 200ms ease, transform 0s linear 200ms;
 }
 
-.slide-content-left {
-  animation: slideInFromLeft 700ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  will-change: transform, opacity;
+.slide-item.is-active .slide-stagger > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity 500ms ease, transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.slide-content-right {
-  animation: slideInFromRight 700ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  will-change: transform, opacity;
+.slide-item.is-active .slide-stagger > :nth-child(1) { transition-delay: 250ms; }
+.slide-item.is-active .slide-stagger > :nth-child(2) { transition-delay: 330ms; }
+.slide-item.is-active .slide-stagger > :nth-child(3) { transition-delay: 410ms; }
+.slide-item.is-active .slide-stagger > :nth-child(4) { transition-delay: 490ms; }
+
+.slide-media img {
+  transform: scale(1.08);
+  transition: transform 6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.slide-item.is-active .slide-media img {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-item,
+  .slide-item.is-active,
+  .slide-stagger > *,
+  .slide-media img {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 .slide-indicator {
@@ -175,17 +204,6 @@ html {
 
 /* Mobile-specific slideshow adjustments */
 @media (max-width: 768px) {
-  .slide {
-    min-height: 500px;
-  }
-  
-  .slide-content-left {
-    padding: 1.5rem;
-  }
-  
-  .slide-content-right {
-    min-height: 250px;
-  }
 }
 
 /* Fullscreen slideshow styles */
@@ -193,9 +211,7 @@ html {
   background: rgba(0, 0, 0, 0.95);
 }
 
-.slideshow-fullscreen .slide {
-  min-height: 100vh;
-}
+
 
 /* Enhanced mobile navigation */
 @media (max-width: 1024px) {

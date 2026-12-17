@@ -16,9 +16,9 @@ const Gallery = () => {
     {
       id: 1,
       bgColor: 'from-primary to-blue-900',
-      category: 'Program Utama',
+      category: 'Hari Raya',
       title: 'Santunan Hari Raya Idul Fitri',
-      description: 'Pembagian santunan dan paket sembako untuk 150+ anak asuh dan warga dhuafa menyambut lebaran 1446 H dengan penuh kebahagiaan.',
+      description: 'Santunan dan paket sembako untuk 150+ anak asuh dan warga dhuafa menjelang lebaran 1446 H.',
       date: 'April 2024',
       beneficiaries: '150+ Penerima Manfaat',
       image: `${process.env.PUBLIC_URL}/images/idul-fitri.jpg`,
@@ -34,7 +34,7 @@ const Gallery = () => {
       bgColor: 'from-green-700 to-green-800',
       category: 'Pendidikan',
       title: 'Beasiswa Pendidikan',
-      description: 'Dukungan pendidikan lengkap untuk 75 anak yatim mulai dari SD hingga SMA, meliputi SPP, seragam, dan peralatan sekolah.',
+      description: 'SPP, seragam, dan peralatan sekolah untuk 75 anak yatim, dari SD sampai SMA.',
       date: 'Tahun Ajaran 2023/2024',
       beneficiaries: '75 Anak Penerima Beasiswa',
       image: `${process.env.PUBLIC_URL}/images/pendidikan.jpg`,
@@ -51,7 +51,7 @@ const Gallery = () => {
       bgColor: 'from-amber-700 to-amber-800',
       category: 'Kesejahteraan',
       title: 'Pembagian Sembako',
-      description: 'Program rutin setiap 3 bulan dengan distribusi 200 paket sembako untuk anak yayasan, pengurus, dan warga sekitar yang membutuhkan.',
+      description: 'Setiap tiga bulan, 200 paket sembako dibagikan kepada anak yayasan, pengurus, dan warga sekitar yang membutuhkan.',
       date: 'Setiap Kuartal',
       beneficiaries: '200+ Paket Sembako',
       image: `${process.env.PUBLIC_URL}/images/sembako.jpg`,
@@ -67,7 +67,7 @@ const Gallery = () => {
       bgColor: 'from-purple-700 to-purple-800',
       category: 'Keagamaan',
       title: 'Kegiatan Keagamaan',
-      description: 'Program pembelajaran Al-Qur\'an meliputi Iqra, tahsin, hingga murojaah Juz 30 yang dilaksanakan seminggu sekali secara rutin.',
+      description: "Belajar Al-Qur'an seminggu sekali: Iqra, tahsin, dan murojaah Juz 30.",
       date: 'Setiap Minggu',
       beneficiaries: '50+ Santri Aktif',
       image: `${process.env.PUBLIC_URL}/images/pengajian.jpg`,
@@ -83,7 +83,7 @@ const Gallery = () => {
       bgColor: 'from-red-700 to-red-800',
       category: 'Qurban',
       title: 'Qurban Idul Adha',
-      description: 'Pelaksanaan pemotongan hewan qurban dan distribusi daging kepada 300+ penerima manfaat di wilayah Jakarta Pusat dan sekitarnya.',
+      description: 'Hewan qurban disembelih dan dagingnya dibagikan kepada 300+ penerima di Jakarta Pusat dan sekitarnya.',
       date: 'Idul Adha 1444 H',
       beneficiaries: '8 Ekor Sapi & 15 Kambing',
       image: `${process.env.PUBLIC_URL}/images/qurban.jpg`,
@@ -172,7 +172,7 @@ const Gallery = () => {
     
     setTimeout(() => {
       setIsAnimating(false);
-    }, 450); // Optimized duration for smoother transitions
+    }, 700);
   };
 
   const goToPrevSlide = () => {
@@ -213,28 +213,26 @@ const Gallery = () => {
     }
   };
 
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'ArrowLeft') {
-        goToPrevSlide();
-        stopAutoPlay();
-      } else if (e.key === 'ArrowRight') {
-        goToNextSlide();
-        stopAutoPlay();
-      } else if (e.key === ' ') {
-        e.preventDefault();
-        toggleAutoPlay();
-      }
-    };
+  const handleKeyDown = (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToPrevSlide();
+      stopAutoPlay();
+      setIsAutoPlay(false);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToNextSlide();
+      stopAutoPlay();
+      setIsAutoPlay(false);
+    }
+  };
 
-    window.addEventListener('keydown', handleKeyDown);
-    
+  useEffect(() => {
     if (isAutoPlay) {
       startAutoPlay();
     }
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
       stopAutoPlay();
     };
   }, [currentSlide, isAutoPlay]);
@@ -245,7 +243,7 @@ const Gallery = () => {
       <div className="relative container mx-auto px-4">
         <SectionHeading
           title="Galeri Kegiatan"
-          intro="Lihat langsung program-program yang telah kami jalankan dan dampak positif yang dihasilkan untuk anak-anak yatim dan dhuafa."
+          intro="Kegiatan yang sudah berjalan, lengkap dengan waktu dan jumlah penerimanya."
         />
 
         {/* Activity Slideshow */}
@@ -293,26 +291,32 @@ const Gallery = () => {
             {/* Enhanced Slideshow Container */}
             <div
               ref={slideshowRef}
-              className="relative bg-gray-100 rounded-3xl overflow-hidden shadow-xl touch-pan-y"
+              className="slides-stack relative bg-gray-100 rounded-3xl overflow-hidden shadow-xl touch-pan-y focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              tabIndex={0}
+              onKeyDown={handleKeyDown}
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
               onMouseEnter={stopAutoPlay}
               onMouseLeave={() => isAutoPlay && startAutoPlay()}
               role="region"
-              aria-label="Gallery slideshow"
+              aria-label="Galeri kegiatan, gunakan tombol panah untuk berpindah slide"
               aria-roledescription="carousel"
             >
               {slides.map((slide, index) => (
                 <div
                   key={slide.id}
-                  className={`slide ${index === currentSlide ? 'active' : ''} ${index === currentSlide - 1 || (currentSlide === 0 && index === slides.length - 1) ? 'prev' : ''}`}
+                  className={`slide-item ${index === currentSlide ? 'is-active' : ''}`}
+                  aria-hidden={index !== currentSlide}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} dari ${slides.length}: ${slide.title}`}
                 >
                   <div className="grid md:grid-cols-2 gap-0 h-full">
-                    <div className={`bg-gradient-to-br ${slide.bgColor} p-4 sm:p-6 md:p-8 lg:p-12 text-white flex items-center slide-content-left`}>
-                      <div className="animate-fade-in-up w-full">
+                    <div className={`bg-gradient-to-br ${slide.bgColor} p-4 sm:p-6 md:p-8 lg:p-12 text-white flex items-center`}>
+                      <div className="slide-stagger w-full">
                         <div className="flex items-center mb-4">
-                          <div className="w-8 h-8 sm:w-10 sm:h-12 bg-white/20 rounded-full flex items-center justify-center mr-2 sm:mr-3 animate-scale-in">
+                          <div className="w-8 h-8 sm:w-10 sm:h-12 bg-white/20 rounded-full flex items-center justify-center mr-2 sm:mr-3">
                             {slide.icon}
                           </div>
                           <span className="bg-white/20 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">{slide.category}</span>
@@ -337,9 +341,8 @@ const Gallery = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="relative bg-gray-200 h-56 sm:h-72 md:h-auto slide-content-right">
-                      <img src={slide.image} alt={slide.imageAlt} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-                      <span className="absolute bottom-3 right-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white">Foto ilustrasi</span>
+                    <div className="slide-media relative overflow-hidden bg-gray-200 h-56 sm:h-72 md:h-auto">
+                      <img src={slide.image} alt={slide.imageAlt} className="absolute inset-0 w-full h-full object-cover" decoding="async" />
                     </div>
                   </div>
                 </div>

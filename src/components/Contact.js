@@ -52,7 +52,7 @@ const Contact = () => {
                 </div>
                 <h3 className="text-xl font-bold text-gray-800 font-primary">Telepon</h3>
               </div>
-              <p className="text-gray-600 mb-4 mobile-min">Hubungi kami untuk informasi lebih lanjut:</p>
+              <p className="text-gray-600 mb-4 mobile-min">Untuk pertanyaan soal donasi atau kegiatan:</p>
               <a 
                 href="tel:+628128018272" 
                 className="inline-flex items-center min-h-[44px] text-primary hover:text-primary/80 font-semibold transition-colors"
@@ -71,8 +71,8 @@ const Contact = () => {
           <div className="mt-6 sm:mt-8 bg-gradient-to-r from-green-700 to-green-800 p-6 sm:p-8 rounded-3xl shadow-xl text-white">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold mb-2 font-primary">Butuh Bantuan Cepat?</h3>
-                <p className="mobile-min">Hubungi kami melalui WhatsApp untuk respons lebih cepat</p>
+                <h3 className="text-xl sm:text-2xl font-bold mb-2 font-primary">Lebih cepat lewat WhatsApp</h3>
+                <p className="mobile-min">Pesan WhatsApp biasanya dibalas lebih cepat daripada telepon.</p>
               </div>
               <a 
                 href="https://wa.me/628128018272?text=Assalamu'alaikum,%20saya%20ingin%20bertanya%20tentang%20yayasan" 

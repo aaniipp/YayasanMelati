@@ -13,7 +13,7 @@ const Activities = () => {
       bgColor: 'bg-primary/10',
       title: 'Kegiatan Keagamaan',
       schedule: 'Seminggu sekali',
-      description: 'Mulai dari Iqra, tahsin, hingga murojaah Juz 30 yang dilaksanakan seminggu sekali.'
+      description: 'Belajar Iqra, tahsin, dan murojaah Juz 30.'
     },
     {
       icon: (
@@ -25,7 +25,7 @@ const Activities = () => {
       bgColor: 'bg-success/10',
       title: 'Santunan Pendidikan',
       schedule: 'Setiap bulan',
-      description: 'Terdiri dari SPP bulanan, uang kegiatan sekolah, seragam, sepatu, dan peralatan penunjang pendidikan lainnya dari tingkat SD, hingga SMA/sederajat.'
+      description: 'SPP bulanan, uang kegiatan sekolah, seragam, sepatu, dan perlengkapan sekolah lain untuk anak SD sampai SMA/sederajat.'
     },
     {
       icon: (
@@ -36,7 +36,7 @@ const Activities = () => {
       bgColor: 'bg-warning/10',
       title: 'Pembagian Sembako',
       schedule: 'Tiga bulan sekali',
-      description: 'Paket untuk anak yayasan, sebagian pengurus, dan warga sekitar yang dilaksanakan setiap tiga bulan sekali.'
+      description: 'Paket sembako untuk anak yayasan, sebagian pengurus, dan warga sekitar.'
     },
     {
       icon: (
@@ -47,7 +47,7 @@ const Activities = () => {
       bgColor: 'bg-accent/10',
       title: 'Santunan Hari Raya',
       schedule: 'Idul Fitri',
-      description: 'Pembagian sembako dan santunan hari raya Idul Fitri untuk anak asuh tetap dan tidak tetap.'
+      description: 'Sembako dan santunan Idul Fitri untuk anak asuh, baik yang tetap maupun tidak tetap.'
     },
     {
       icon: (
@@ -58,7 +58,7 @@ const Activities = () => {
       bgColor: 'bg-purple-500/10',
       title: 'Pemotongan Hewan Qurban',
       schedule: 'Idul Adha',
-      description: 'Pemotongan dan pembagian daging kurban pada hari raya Idul Adha.'
+      description: 'Penyembelihan hewan kurban dan pembagian dagingnya saat Idul Adha.'
     }
   ];
 
