@@ -105,13 +105,3 @@ Website ini dikembangkan dengan pendekatan:
 - SEO-friendly structure
 
 Untuk pertanyaan atau pengembangan lebih lanjut, silakan hubungi pengurus yayasan.
-
-## Update website di GitHub Pages
-
-Website live menampilkan file hasil build di folder utama (`index.html`, `static/`). Setelah mengubah kode di `src/`:
-
-```bash
-npm run build:pages
-```
-
-Lalu commit semua perubahan dan merge ke `main`. GitHub Pages akan memperbarui situs dalam beberapa menit.
