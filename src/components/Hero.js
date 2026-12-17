@@ -1,8 +1,7 @@
 import React from 'react';
 import Glow from './Glow';
 import { smoothScrollTo } from '../utils/scrollUtils';
-import { yearsOfService, bankAccounts } from '../utils/siteInfo';
-import CopyButton from './CopyButton';
+import { yearsOfService } from '../utils/siteInfo';
 
 const Hero = () => {
   const scrollTo = (id) => (e) => {
@@ -30,7 +29,7 @@ const Hero = () => {
               {yearsOfService()} tahun mendampingi anak yatim dan dhuafa di Rawasari
             </h1>
             <p className="text-lg sm:text-xl text-blue-50 leading-relaxed max-w-xl mb-8">
-              Berbagi kebahagiaan, menebar harapan untuk masa depan yang lebih cerah.
+              Biaya sekolah, pengajian, sembako, dan santunan hari raya untuk anak yatim, piatu, dan dhuafa di Jakarta Pusat.
             </p>
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
               <a
@@ -41,11 +40,11 @@ const Hero = () => {
                 Donasi Sekarang
               </a>
               <a
-                href="#tentang"
-                onClick={scrollTo('#tentang')}
+                href="#kegiatan"
+                onClick={scrollTo('#kegiatan')}
                 className="inline-flex justify-center items-center min-h-[44px] px-2 font-semibold font-primary text-white underline-offset-4 hover:underline"
               >
-                Kenali kami lebih dulu
+                Lihat program kami
                 <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"/>
                 </svg>
@@ -62,38 +61,22 @@ const Hero = () => {
             </dl>
           </div>
 
-          {/* Panel rekening donasi */}
-          <aside className="lg:col-span-5 glass-dark rounded-3xl p-6 sm:p-8" aria-labelledby="hero-rekening">
-            <h2 id="hero-rekening" className="text-xl sm:text-2xl font-bold font-primary mb-1">Salurkan donasi</h2>
-            <p className="text-blue-50 mb-5">Transfer ke salah satu rekening yayasan:</p>
-            <ul className="divide-y divide-white/15">
-              {bankAccounts.map((bank) => (
-                <li key={bank.shortName} className="py-4 first:pt-0">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-sm text-blue-50">{bank.name} · kode {bank.code}</p>
-                      <p className="text-2xl font-bold font-primary tracking-wide text-white tabular-nums">{bank.number}</p>
-                      <p className="text-sm text-blue-50">a.n. {bank.accountName}</p>
-                    </div>
-                    <CopyButton
-                      value={bank.number}
-                      className="flex-shrink-0 inline-flex items-center min-h-[44px] px-3 rounded-lg text-sm font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/20 transition-colors"
-                    />
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <a
-              href="#donasi"
-              onClick={scrollTo('#donasi')}
-              className="mt-2 inline-flex items-center min-h-[44px] text-sm font-semibold text-white hover:underline underline-offset-4"
-            >
-              Cara konfirmasi transfer
-              <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/>
-              </svg>
-            </a>
-          </aside>
+          {/* Foto */}
+          <figure className="lg:col-span-5 relative glass-dark rounded-3xl p-2">
+            <img
+              src={`${process.env.PUBLIC_URL}/images/hero-mengaji.jpg`}
+              alt="Seorang guru mengaji membimbing dua anak membaca Al-Qur'an"
+              className="w-full aspect-[4/3] lg:aspect-[4/5] object-cover rounded-2xl"
+              width="1200"
+              height="800"
+            />
+            <figcaption className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
+              <span className="glass-dark rounded-2xl px-4 py-3 text-sm text-white">
+                <span className="block font-semibold font-primary">Pengajian rutin</span>
+                Iqra, tahsin, dan murojaah setiap minggu
+              </span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

@@ -12,7 +12,7 @@ const Contact = () => {
           intro="Kunjungi kami di Rawasari, atau hubungi lewat telepon dan WhatsApp."
         />
         
-        <div className="max-w-5xl">
+        <div>
           <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
             {/* Contact Info Card */}
             <div className="glass-light p-6 sm:p-8 rounded-3xl">
@@ -52,7 +52,7 @@ const Contact = () => {
                 </div>
                 <h3 className="text-xl font-bold text-gray-800 font-primary">Telepon</h3>
               </div>
-              <p className="text-gray-600 mb-4 mobile-min">Hubungi kami untuk informasi lebih lanjut:</p>
+              <p className="text-gray-600 mb-4 mobile-min">Untuk pertanyaan soal donasi atau kegiatan:</p>
               <a 
                 href="tel:+628128018272" 
                 className="inline-flex items-center min-h-[44px] text-primary hover:text-primary/80 font-semibold transition-colors"
@@ -65,23 +65,14 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Peta lokasi */}
-          <div className="mt-6 sm:mt-8 rounded-3xl overflow-hidden glass-light p-2">
-            <iframe
-              title="Peta lokasi Yayasan Melati Rawasari"
-              src="https://maps.google.com/maps?q=Jl.%20Rawasari%20Timur%20Gang%20MHT%20No.%2028A%2C%20Cempaka%20Putih%20Timur%2C%20Jakarta%20Pusat&z=16&output=embed"
-              className="w-full h-64 sm:h-80 border-0 block rounded-2xl bg-gray-200"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+        </div>
 
-          {/* WhatsApp Contact */}
+        {/* WhatsApp Contact */}
           <div className="mt-6 sm:mt-8 bg-gradient-to-r from-green-700 to-green-800 p-6 sm:p-8 rounded-3xl shadow-xl text-white">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold mb-2 font-primary">Butuh Bantuan Cepat?</h3>
-                <p className="mobile-min">Hubungi kami melalui WhatsApp untuk respons lebih cepat</p>
+                <h3 className="text-xl sm:text-2xl font-bold mb-2 font-primary">Lebih cepat lewat WhatsApp</h3>
+                <p className="mobile-min">Pesan WhatsApp biasanya dibalas lebih cepat daripada telepon.</p>
               </div>
               <a 
                 href="https://wa.me/628128018272?text=Assalamu'alaikum,%20saya%20ingin%20bertanya%20tentang%20yayasan" 
@@ -96,7 +87,6 @@ const Contact = () => {
               </a>
             </div>
           </div>
-        </div>
       </div>
     </section>
   );

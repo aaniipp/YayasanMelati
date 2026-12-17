@@ -13,7 +13,7 @@ const Activities = () => {
       bgColor: 'bg-primary/10',
       title: 'Kegiatan Keagamaan',
       schedule: 'Seminggu sekali',
-      description: 'Mulai dari Iqra, tahsin, hingga murojaah Juz 30 yang dilaksanakan seminggu sekali.'
+      description: 'Belajar Iqra, tahsin, dan murojaah Juz 30.'
     },
     {
       icon: (
@@ -25,7 +25,7 @@ const Activities = () => {
       bgColor: 'bg-success/10',
       title: 'Santunan Pendidikan',
       schedule: 'Setiap bulan',
-      description: 'Terdiri dari SPP bulanan, uang kegiatan sekolah, seragam, sepatu, dan peralatan penunjang pendidikan lainnya dari tingkat SD, hingga SMA/sederajat.'
+      description: 'SPP bulanan, uang kegiatan sekolah, seragam, sepatu, dan perlengkapan sekolah lain untuk anak SD sampai SMA/sederajat.'
     },
     {
       icon: (
@@ -36,7 +36,7 @@ const Activities = () => {
       bgColor: 'bg-warning/10',
       title: 'Pembagian Sembako',
       schedule: 'Tiga bulan sekali',
-      description: 'Paket untuk anak yayasan, sebagian pengurus, dan warga sekitar yang dilaksanakan setiap tiga bulan sekali.'
+      description: 'Paket sembako untuk anak yayasan, sebagian pengurus, dan warga sekitar.'
     },
     {
       icon: (
@@ -47,7 +47,7 @@ const Activities = () => {
       bgColor: 'bg-accent/10',
       title: 'Santunan Hari Raya',
       schedule: 'Idul Fitri',
-      description: 'Pembagian sembako dan santunan hari raya Idul Fitri untuk anak asuh tetap dan tidak tetap.'
+      description: 'Sembako dan santunan Idul Fitri untuk anak asuh, baik yang tetap maupun tidak tetap.'
     },
     {
       icon: (
@@ -58,7 +58,7 @@ const Activities = () => {
       bgColor: 'bg-purple-500/10',
       title: 'Pemotongan Hewan Qurban',
       schedule: 'Idul Adha',
-      description: 'Pemotongan dan pembagian daging kurban pada hari raya Idul Adha.'
+      description: 'Penyembelihan hewan kurban dan pembagian dagingnya saat Idul Adha.'
     }
   ];
 
@@ -68,12 +68,17 @@ const Activities = () => {
       <div className="relative container mx-auto px-4">
         <SectionHeading
           title="Kegiatan Kami"
-          intro="Lima program rutin untuk anak asuh, pengurus, dan warga sekitar."
+          intro="Lima program rutin yang dibiayai dari donasi: pengajian, biaya sekolah, sembako, santunan hari raya, dan qurban."
         />
         
-        <ul className="grid md:grid-cols-2 gap-4 sm:gap-5">
-          {activities.map((activity) => (
-            <li key={activity.title} className="glass-light rounded-3xl flex gap-4 sm:gap-5 p-5 sm:p-7 transition-transform duration-300 hover:-translate-y-1">
+        <ul className="grid md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
+          {activities.map((activity, i) => (
+            <li
+              key={activity.title}
+              className={`glass-light rounded-3xl flex gap-4 sm:gap-5 p-5 sm:p-7 transition-transform duration-300 hover:-translate-y-1 ${
+                i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+              } ${i === activities.length - 1 ? 'md:col-span-2' : ''}`}
+            >
               <div className={`w-12 h-12 sm:w-14 sm:h-14 ${activity.bgColor} rounded-xl flex items-center justify-center flex-shrink-0`}>
                 {activity.icon}
               </div>

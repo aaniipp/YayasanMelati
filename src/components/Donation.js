@@ -14,7 +14,7 @@ const Donation = () => {
         <SectionHeading
           dark
           title="Donasi Sekarang"
-          intro="Setiap rupiah yang Anda sumbangkan adalah investasi untuk masa depan mereka, membuka pintu harapan bagi generasi yang lebih cerah."
+          intro="Transfer ke salah satu rekening yayasan, lalu konfirmasi lewat WhatsApp supaya donasi Anda tercatat."
         />
 
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
